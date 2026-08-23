@@ -6,6 +6,8 @@ import { useWeatherStore } from "./store/useWeatherStore";
 import { getCurrentCoords } from "../entities/location/lib/getCurrentCoords";
 import { useOneCallWeather } from "../features/fetch-weather/model/useOneCallWeather";
 import CurrentWeatherPage from "@/pages/main/ui/CurrentWeatherPage";
+import { ErrorBoundary } from "../shared/ui/ErrorBoundary";
+import { logger } from "../shared/lib/logger";
 
 const FavoritesPage = lazy(() => import("../pages/favorites/ui/FavoritesPage"));
 const FavoriteAddPage = lazy(() => import("../pages/favorites/ui/FavoriteAddPage"));
@@ -22,6 +24,10 @@ export default function App() {
 
   // 지금날씨 페이지에서만 TopBar 표시
   const shouldShowTopBar = location.pathname === "/";
+
+  useEffect(() => {
+    logger.info('page view', { meta: { path: location.pathname } })
+  }, [location.pathname]);
 
   // 초기 위치 로드
   useEffect(() => {
@@ -58,6 +64,7 @@ export default function App() {
 
 
   return (
+    <ErrorBoundary>
     <div className="w-full min-h-screen relative">
       {shouldShowTopBar && (
         <TopBar 
@@ -80,5 +87,6 @@ export default function App() {
       </div>
       <PrimaryNav />
     </div>
+    </ErrorBoundary>
   );
 }
