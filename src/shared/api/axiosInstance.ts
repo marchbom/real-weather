@@ -21,7 +21,7 @@ function attachInterceptors(instance: AxiosInstance) {
 
   instance.interceptors.response.use(
     (response) => {
-      const traceId = traceIds.get(response.config) ?? crypto.randomUUID();
+      const traceId = (traceIds.get(response.config) ?? crypto.randomUUID()) as ReturnType<typeof crypto.randomUUID>;
       const durationMs = Date.now() - (startTimes.get(response.config) ?? Date.now());
       logger.info("API request", {
         traceId,
@@ -34,7 +34,7 @@ function attachInterceptors(instance: AxiosInstance) {
     },
     (error) => {
       const config = error.config ?? {};
-      const traceId = traceIds.get(config) ?? crypto.randomUUID();
+      const traceId = (traceIds.get(config) ?? crypto.randomUUID()) as ReturnType<typeof crypto.randomUUID>;
       const durationMs = Date.now() - (startTimes.get(config) ?? Date.now());
       logger.error("API error", {
         traceId,
